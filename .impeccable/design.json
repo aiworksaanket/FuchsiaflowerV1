@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-01T19:40:00.000Z",
+  "title": "Design System: FuchsiaFlower",
+  "extensions": {
+    "colorMeta": {
+      "forest": { "role": "primary", "displayName": "Forest ink", "canonical": "#1c3b30", "tonalRamp": ["#0c1a15", "#12261f", "#1c3b30", "#2d5648", "#4e7564", "#7a9a8b", "#b7cdc2", "#e7f1ec"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#faf7f1", "tonalRamp": ["#2a261f", "#4a4338", "#6e6556", "#948974", "#b7ad99", "#d5cbbd", "#efe8dc", "#faf7f1"] },
+      "ivory": { "role": "surface", "displayName": "Ivory card", "canonical": "#f3eee4", "tonalRamp": ["#2c261c", "#4d4334", "#72664f", "#9a8b70", "#c2b49a", "#e0d3bf", "#f3eee4", "#fbf8f3"] },
+      "ink": { "role": "text", "displayName": "Charcoal", "canonical": "#24231f", "tonalRamp": ["#12110f", "#24231f", "#3c3a34", "#5c5850", "#8a8478", "#b7b1a6", "#ddd8ce", "#f4f1ea"] },
+      "sage": { "role": "muted", "displayName": "Sage", "canonical": "#3e5348", "tonalRamp": ["#17211c", "#24352c", "#3e5348", "#5d786a", "#86a093", "#b4c8bc", "#d7e4dc", "#f0f6f2"] },
+      "rose": { "role": "danger", "displayName": "Dried rose", "canonical": "#6e3038", "tonalRamp": ["#2d1216", "#4a2026", "#6e3038", "#8f4a52", "#b47a80", "#d4b0b4", "#f0dfe1", "#fbf4f5"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Note", "purpose": "The opened-card sentence and page titles." },
+      "body": { "displayName": "Shop", "purpose": "Navigation, prices, forms, and descriptions." }
+    },
+    "shadows": [
+      { "name": "notice", "value": "0 12px 30px rgba(28, 59, 48, 0.18)", "purpose": "The bag confirmation only." }
+    ],
+    "motion": [
+      { "name": "flap", "value": "900ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "One clip-open on the homepage photograph. Removed when reduced motion is requested." }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The send action.",
+      "html": "<button class=\"ds-btn-primary\">Send this bouquet</button>",
+      "css": ".ds-btn-primary { background: #1c3b30; color: #faf7f1; height: 48px; padding: 0 24px; border: 1px solid #1c3b30; font-family: 'Source Sans 3', sans-serif; font-size: 16px; } .ds-btn-primary:hover { background: #12261f; } .ds-btn-primary:focus-visible { outline: 2px solid #1c3b30; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The quieter action beside the send button.",
+      "html": "<button class=\"ds-btn-secondary\">Shop occasions</button>",
+      "css": ".ds-btn-secondary { background: #faf7f1; color: #1c3b30; height: 48px; padding: 0 24px; border: 1px solid #1c3b30; font-family: 'Source Sans 3', sans-serif; font-size: 16px; } .ds-btn-secondary:hover { background: #f3eee4; } .ds-btn-secondary:focus-visible { outline: 2px solid #1c3b30; outline-offset: 3px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Search, pincode, and checkout fields.",
+      "html": "<input class=\"ds-input\" placeholder=\"Pincode\" />",
+      "css": ".ds-input { background: #faf7f1; color: #24231f; height: 44px; width: 100%; padding: 0 12px; border: 1px solid #d5cbbd; font-family: 'Source Sans 3', sans-serif; font-size: 16px; caret-color: #1c3b30; } .ds-input:focus-visible { outline: 2px solid #1c3b30; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The opened note.",
+    "overview": "The shop is the card inside a gift. Forest ink on ivory paper, one bouquet filling a panel, and the words sitting beside it.",
+    "keyCharacteristics": [
+      "Photography fills a rectangle.",
+      "A double corner rule is the only ornament.",
+      "Prices and forms use the grotesque. The note uses the serif."
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep flowers as the only product and INR as the only currency.",
+      "Do say when a payment, account, or delivery check is simulated.",
+      "Do leave the photograph visible before the flap animation runs."
+    ],
+    "donts": [
+      "Don't add a label above a heading.",
+      "Don't use pink as the brand color.",
+      "Don't discount the delivery fee or stack two coupons."
+    ]
+  }
+}

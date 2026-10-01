@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-lato), "Lato", "Segoe UI", sans-serif;
+  --font-sans: var(--font-lato), "Lato", "Segoe UI", sans-serif;
+  --font-serif: var(--font-bodoni), "Bodoni Moda", "Times New Roman", serif;
+  --color-ink: #222222;
+  --color-forest: #1c2120;
+  --color-forest-deep: #000000;
+  --color-ivory: #f9f9f9;
+  --color-paper: #ffffff;
+  --color-sage: #6d6a6a;
+  --color-sage-soft: #e8f4e8;
+  --color-beige: #f0f0f0;
+  --color-line: #efefef;
+  --color-rose: #a32e2e;
+  --color-blush: #fef7da;
+  --color-gold: #c79f49;
+  --color-gold-deep: #a39161;
+  --color-star: #ffb30e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #222222;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 21px;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #fef7da;
+  color: #1c2120;
+}
+
+:focus-visible {
+  outline: 2px solid #1c2120;
+  outline-offset: 3px;
+}
+
+input,
+textarea,
+select {
+  caret-color: #1c2120;
+  border-radius: 8px;
+}
+
+.section-rule {
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin: 8px auto 0;
+  background: #c79f49;
+}
+
+.price-pill {
+  display: inline-block;
+  background: #e8f4e8;
+  padding: 2px 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #222222;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.press {
+  transition: transform 160ms var(--ease-out);
+}
+
+.press:active {
+  transform: scale(0.97);
+}
+
+.press-center {
+  transform: translateX(-50%);
+  transition: transform 160ms var(--ease-out);
+}
+
+.press-center:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+.overlay {
+  background: rgb(34 34 34 / 40%);
+  transition: opacity 250ms var(--ease-out);
+}
+
+.overlay[data-closed] {
+  opacity: 0;
+}
+
+@starting-style {
+  .overlay {
+    opacity: 0;
+  }
+}
+
+.drawer-left,
+.drawer-right,
+.drawer-sheet {
+  transition: transform 500ms var(--ease-drawer);
+}
+
+.drawer-left[data-closed] {
+  transform: translateX(-100%);
+}
+
+.drawer-right[data-closed] {
+  transform: translateX(100%);
+}
+
+.drawer-sheet[data-closed] {
+  transform: translateY(100%);
+}
+
+@starting-style {
+  .drawer-left {
+    transform: translateX(-100%);
+  }
+
+  .drawer-right {
+    transform: translateX(100%);
+  }
+
+  .drawer-sheet {
+    transform: translateY(100%);
+  }
+}
+
+.modal-panel {
+  transform-origin: center;
+  transition:
+    opacity 250ms var(--ease-out),
+    transform 250ms var(--ease-out);
+}
+
+.modal-panel[data-closed] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+@starting-style {
+  .modal-panel {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.menu-panel,
+.suggest {
+  transform-origin: top center;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.menu-panel[data-closed],
+.suggest[data-closed] {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+@starting-style {
+  .menu-panel,
+  .suggest {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.toast {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+
+.toast[data-closed] {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+@starting-style {
+  .toast {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.gallery-photo {
+  opacity: 1;
+  transition: opacity 180ms var(--ease-out);
+}
+
+@starting-style {
+  .gallery-photo {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-img {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .group:hover .card-img {
+    transform: scale(1.03);
+  }
+
+  .occasion-photo {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  a:hover .occasion-photo {
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .press,
+  .press-center,
+  .drawer-left,
+  .drawer-right,
+  .drawer-sheet,
+  .card-img,
+  .occasion-photo,
+  .gallery-photo {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .overlay,
+  .modal-panel,
+  .menu-panel,
+  .suggest,
+  .toast {
+    transition: opacity 200ms ease !important;
+  }
+
+  .drawer-left,
+  .drawer-right,
+  .drawer-sheet,
+  .modal-panel,
+  .menu-panel,
+  .suggest,
+  .toast,
+  .press:active {
+    transform: none !important;
+  }
+
+  .press-center:active {
+    transform: translateX(-50%) !important;
+  }
+}

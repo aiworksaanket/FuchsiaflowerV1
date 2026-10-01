@@ -1,0 +1,168 @@
+{
+  "title": "Choose the visual world",
+  "question": "The shop needs one visual world before the pages are built. Keep the opened gift note, take an alternate, or ask for a different hand.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Inner Note",
+      "kicker": "THE ROLL",
+      "lineage": "the card folded inside a gift",
+      "thesis": "The shop opens like the note inside a gift: the flowers are the enclosure, the words are the promise.",
+      "palette": ["#1f3d32", "#f7f3ea", "#2a2926", "#8fa08a", "#e7dccb"],
+      "materials": ["ivory board", "forest ink", "one folded flap"],
+      "viewport": "An opened card fills the first screen: the message and the send action on the left, one bouquet bleeding to the panel edge on the right.",
+      "risk": "Celebration stationery can make sympathy and recovery feel festive if every page uses the same bright ink.",
+      "raised": [
+        { "from": "Jacquard brocade", "raise": "One border motif repeats as structure on the card, the product, and the receipt." },
+        { "from": "Collider display", "raise": "Choosing an occasion holds that choice in full color and quiets the rest." },
+        { "from": "Passport", "raise": "An order state is a mark written on the record and then left still." },
+        { "from": "Uniform code", "raise": "A bouquet's contents are a short labeled list, not a pile of badges." },
+        { "from": "Algorave", "raise": "Date, slot, and total show their next value before the visitor confirms." }
+      ],
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "wordmark", "x": 0, "y": 0, "w": 3, "h": 1 },
+          { "label": "search and bag", "x": 7, "y": 0, "w": 5, "h": 1 },
+          { "label": "note and action", "x": 0, "y": 1, "w": 5, "h": 6, "accent": true },
+          { "label": "bouquet panel", "x": 5, "y": 1, "w": 7, "h": 6 },
+          { "label": "occasions", "x": 0, "y": 7, "w": 12, "h": 3 }
+        ]
+      },
+      "comp": ".impeccable/mocks/decision/assigned.webp"
+    },
+    {
+      "id": "model-pick",
+      "label": "The Doorstep Bouquet",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "the wrapped bunch left at the door",
+      "thesis": "The product is the wrapped bouquet itself, shown at the size it has in a person's hands.",
+      "palette": ["#1f3d32", "#f7f3ea", "#2a2926", "#8fa08a", "#e7dccb"],
+      "materials": ["tissue", "forest ribbon", "charcoal wrap"],
+      "viewport": "One bouquet at life size, the name and price on a tag tied to the stems, the action beside the knot.",
+      "risk": "This is the flower-shop arrangement most runs in this category land on.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "quiet header", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "life-size bouquet", "x": 1, "y": 1, "w": 7, "h": 8, "accent": true },
+          { "label": "tied tag", "x": 8, "y": 3, "w": 4, "h": 4 }
+        ]
+      },
+      "comp": ".impeccable/mocks/decision/model-pick.webp"
+    },
+    {
+      "id": "challenger-glazier",
+      "label": "The Glasshouse Wall",
+      "verdict": "competitive",
+      "lineage": "a glazier's color-field partition",
+      "thesis": "The catalog is a wall of panes, and one lit pane is the arrangement worth sending.",
+      "palette": ["#1f3d32", "#f7f3ea", "#2a2926", "#c4b49a", "#8fa08a"],
+      "materials": ["forest mullions", "seeded ivory glass"],
+      "viewport": "A grid of flower photographs divided by real mullions, with one pane flooded forest green and carrying the action.",
+      "case": "Easier to scan as a catalog than a folded card. Gift buyers do not recognize a glazier's wall as their shop.",
+      "risk": "The bars can crowd the flowers if every pane is the same size.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "mullion grid", "x": 0, "y": 0, "w": 12, "h": 8, "accent": true },
+          { "label": "lit pane", "x": 6, "y": 2, "w": 4, "h": 4 },
+          { "label": "path", "x": 0, "y": 8, "w": 12, "h": 2 }
+        ]
+      },
+      "comp": ".impeccable/mocks/decision/challenger-glazier.webp",
+      "hero": "https://impeccable.style/worlds/cards/craft-making-glazier-colorfield-partition-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/craft-making-glazier-colorfield-partition.webp"
+    },
+    {
+      "id": "challenger-jacquard",
+      "label": "Jacquard Brocade",
+      "verdict": "declined",
+      "lineage": "a punched-card loom",
+      "palette": ["#1f3d32", "#f7f3ea", "#c4b49a"],
+      "materials": ["woven motif", "instruction row"],
+      "viewport": "A repeating floral weave with the catalog read as loom rows.",
+      "case": "The loom is harder to shop than a gift note, and punch cards are not how these buyers picture flowers.",
+      "risk": "The mechanism becomes costume.",
+      "kept": "One repeating motif used as structure, not ornament.",
+      "hero": "https://impeccable.style/worlds/cards/textiles-weave-drape-fashion-jacquard-punched-brocade-hero.webp"
+    },
+    {
+      "id": "challenger-algorave",
+      "label": "Algorave Floor",
+      "verdict": "declined",
+      "lineage": "live code on a dance floor",
+      "palette": ["#1f3d32", "#f7f3ea", "#2a2926"],
+      "materials": ["phosphor", "projector black"],
+      "viewport": "A code buffer whose edits change the flowers.",
+      "case": "A terminal loses both the gift and the shop.",
+      "risk": "Sympathy and romance cannot sit on a rave floor.",
+      "kept": "The next total is visible before it is confirmed.",
+      "hero": "https://impeccable.style/worlds/cards/medium-native-algorave-source-floor-hero.webp"
+    },
+    {
+      "id": "challenger-collider",
+      "label": "Collider Display",
+      "verdict": "declined",
+      "lineage": "a particle-detector event",
+      "palette": ["#1a1c1b", "#8fa08a", "#f7f3ea"],
+      "materials": ["vacuum black", "ring diagram"],
+      "viewport": "Concentric rings with one selected stem isolated.",
+      "case": "Buyers do not identify with a detector, and rings fight a catalog.",
+      "risk": "The science costume hides the flowers.",
+      "kept": "A chosen occasion stays bright and the rest goes quiet.",
+      "hero": "https://impeccable.style/worlds/cards/scientific-notation-particle-detector-event-display-hero.webp"
+    },
+    {
+      "id": "challenger-passport",
+      "label": "Traveled Passport",
+      "verdict": "declined",
+      "lineage": "a stamped passport booklet",
+      "palette": ["#1f3d32", "#f7f3ea", "#8fa08a"],
+      "materials": ["security paper", "stamp ink"],
+      "viewport": "Every bouquet lands as a tilted stamp.",
+      "case": "A border document is not this shop, and stamps make a messy catalog.",
+      "risk": "Official clutter.",
+      "kept": "A status is stamped once and then stays still.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-well-traveled-passport-hero.webp"
+    },
+    {
+      "id": "challenger-uniform",
+      "label": "Annotated Uniform",
+      "verdict": "declined",
+      "lineage": "a dress code drawn as a document",
+      "palette": ["#1f3d32", "#f7f3ea", "#2a2926"],
+      "materials": ["serge", "leader lines"],
+      "viewport": "One bouquet covered in measurement callouts.",
+      "case": "The audience does not share this code, and a diagram is a poor shop window.",
+      "risk": "The flowers disappear under labels.",
+      "kept": "Contents are named with a short precise list.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-sukeban-long-skirt-code-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "steer": true,
+  "buildPath": { "value": "code", "toggle": true },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A quiet white flower shop with a wordmark, a photographic hero, and a product grid, played straight.",
+    "palette": ["#ffffff", "#1f3d32", "#2a2926", "#f4f1ea"],
+    "materials": ["white ground", "product photography", "rounded cards"],
+    "viewport": "Header, large flower banners, occasion row, then four product cards.",
+    "risk": "Indistinguishable from other Indian flower shops by design.",
+    "wireframe": {
+      "cols": 12,
+      "rows": 10,
+      "regions": [
+        { "label": "header", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "label": "hero banners", "x": 0, "y": 1, "w": 12, "h": 4 },
+        { "label": "product grid", "x": 0, "y": 5, "w": 12, "h": 5 }
+      ]
+    },
+    "comp": ".impeccable/mocks/decision/canon.webp"
+  }
+}
