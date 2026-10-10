@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useId, useMemo, useState } from "react";
+import { FormEvent, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ChevronDown, Heart, MapPin, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { ARRANGEMENTS, FLOWER_TYPES, OCCASIONS, getProductById } from "@/lib/catalog";
 import { findPincode } from "@/lib/delivery";
@@ -10,8 +10,15 @@ import { inr } from "@/lib/format";
 import { suggestions } from "@/lib/search";
 import { cartQuote } from "@/lib/shop";
 import { Wordmark } from "./mark";
+import { PageTransition } from "./page-transition";
 import { Presence } from "./presence";
 import { useShop } from "./shop-provider";
+
+function shopLinks(menu: "flowers" | "occasions" | "arrangements") {
+  if (menu === "flowers") return FLOWER_TYPES.map((item) => ({ id: item.id, label: item.label, href: `/flowers/${item.id}` }));
+  if (menu === "occasions") return OCCASIONS.map((item) => ({ id: item.slug, label: item.label, href: `/occasions/${item.slug}` }));
+  return ARRANGEMENTS.map((item) => ({ id: item.id, label: item.label, href: `/arrangements/${item.id}` }));
+}
 
 const NAV = [
   { href: "/flowers", label: "Flowers", menu: "flowers" as const },
@@ -25,6 +32,7 @@ const NAV = [
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const shop = useShop();
+  const shopNavRef = useRef<HTMLElement>(null);
   const [menu, setMenu] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -45,12 +53,22 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (!menu) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (shopNavRef.current?.contains(event.target as Node)) return;
+      setMenu(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [menu]);
+
   return (
-    <div className="min-h-screen bg-white pb-16 lg:pb-0">
-      <div className="bg-forest text-center text-[13px] text-white">
+    <div className="min-h-screen bg-white pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
+      <div className="site-promo type-promo bg-forest pt-[env(safe-area-inset-top,0px)] text-center text-white">
         <p className="mx-auto flex h-9 max-w-[1440px] items-center justify-center px-4">Flower delivery across selected Indian cities in this prototype</p>
       </div>
-      <header className="sticky top-0 z-40 border-b border-line bg-white">
+      <header className="site-header sticky top-[env(safe-area-inset-top,0px)] z-40 overflow-visible border-b border-line bg-white">
         <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 lg:px-10">
           <button className="press grid h-11 w-11 shrink-0 place-items-center lg:hidden" aria-label="Open menu" onClick={() => setDrawer(true)}>
             <Menu />
@@ -61,8 +79,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           <button className="ml-auto hidden items-center gap-2 text-sm text-ink lg:inline-flex" onClick={() => setPlaceOpen(true)}>
             <MapPin size={18} className="text-gold-deep" aria-hidden />
             <span className="text-left leading-tight">
-              <span className="block text-[11px] text-sage">Deliver to</span>
-              <span className="block font-bold">{area ? `${area.area}, ${area.city}` : "Delivery location?"}</span>
+              <span className="type-caption block text-sage">Deliver to</span>
+              <span className="type-nav-secondary block font-semibold">{area ? `${area.area}, ${area.city}` : "Delivery location?"}</span>
             </span>
           </button>
           <div className="hidden min-w-[16rem] flex-1 lg:block">
@@ -89,52 +107,56 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         <div className="px-4 pb-3 lg:hidden">
           <SearchField />
         </div>
-        <nav className="mx-auto hidden max-w-[1440px] items-center justify-center gap-1 px-6 pb-2 lg:flex" aria-label="Shop">
+        <nav ref={shopNavRef} className="mx-auto hidden w-full max-w-[1440px] items-center justify-between border-t border-[#f1f1f1] px-4 pb-2 pt-1 lg:flex lg:px-10" aria-label="Shop">
           {NAV.map((item) =>
             item.menu ? (
-              <button
-                key={item.label}
-                className="inline-flex h-11 items-center gap-1 px-3 text-[17px] text-[#222]"
-                aria-expanded={menu === item.menu}
-                onClick={() => setMenu((current) => (current === item.menu ? null : item.menu))}
-              >
-                {item.label}
-                <ChevronDown size={16} aria-hidden />
-              </button>
+              <div key={item.label} className="relative">
+                <button
+                  className={`type-nav-primary press inline-flex h-11 items-center gap-1 !font-semibold ${menu === item.menu ? "text-forest" : "!text-black"}`}
+                  aria-expanded={menu === item.menu}
+                  aria-haspopup="menu"
+                  aria-controls={`${item.menu}-menu`}
+                  onClick={() => setMenu((current) => (current === item.menu ? null : item.menu))}
+                >
+                  {item.label}
+                  <ChevronDown size={12} aria-hidden className={`transition-transform duration-200 ease-out ${menu === item.menu ? "rotate-180" : ""}`} />
+                </button>
+                {menu === item.menu ? (
+                  <div id={`${item.menu}-menu`} className="shop-drop absolute left-0 top-full z-50 min-w-[250px] bg-white py-[15px] shadow-[0_6px_12px_rgba(0,0,0,0.18)]" role="menu">
+                    <ul className="m-0 list-none p-0">
+                      {shopLinks(item.menu).map((link) => (
+                        <li key={link.id} className="ml-2.5 leading-[34px]">
+                          <Link
+                            href={link.href}
+                            role="menuitem"
+                            className="type-nav-secondary block px-2.5 py-1.5 capitalize transition-colors duration-150 ease-out"
+                            onClick={() => setMenu(null)}
+                          >
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
             ) : (
-              <Link key={item.label} href={item.href} className="inline-flex h-11 items-center px-3 text-[17px] text-[#222]" onClick={() => setMenu(null)}>
+              <Link key={item.label} href={item.href} className="type-nav-primary inline-flex h-11 items-center !font-semibold !text-black" onClick={() => setMenu(null)}>
                 {item.label}
               </Link>
             ),
           )}
         </nav>
-        {menu ? (
-          <div className="menu-panel border-t border-line bg-[#f9f5ec]/80">
-            <div className="mx-auto grid max-w-[1440px] gap-2 px-10 py-5 sm:grid-cols-3">
-              {(menu === "flowers" ? FLOWER_TYPES : menu === "occasions" ? OCCASIONS.map((item) => ({ id: item.slug, label: item.label, text: item.text, href: `/occasions/${item.slug}` })) : ARRANGEMENTS.map((item) => ({ id: item.id, label: item.label, text: item.text, href: `/arrangements/${item.id}` }))).map((item) => (
-                <Link
-                  key={item.id}
-                  href={"href" in item && item.href ? item.href : `/flowers/${item.id}`}
-                  className="block rounded-md px-3 py-2 hover:bg-white"
-                  onClick={() => setMenu(null)}
-                >
-                  <span className="text-[15px] font-bold text-[#0f1111]">{item.label}</span>
-                  <span className="mt-0.5 block text-sm text-sage">{"text" in item ? item.text : ""}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ) : null}
       </header>
-      {children}
-      <footer className="mt-16 bg-black text-white">
+      <PageTransition>{children}</PageTransition>
+      <footer className="site-footer mt-16 bg-black text-white">
         <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-10 md:grid-cols-4 lg:px-10">
           <div>
-            <p className="font-serif text-[1.7rem] tracking-[0.04em]">Fuchsia<span className="text-gold">Flower</span></p>
+            <p className="type-wordmark text-[1.7rem] !text-white">Fuchsia<span className="text-gold">Flower</span></p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/85">A flower-only shop. Prices are in rupees. Sign-in, payment, and delivery checks on this site are local simulations.</p>
           </div>
           <div>
-            <p className="text-xl font-bold">Shop</p>
+            <p className="type-footer-heading">Shop</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/flowers" className="hover:text-gold">All flowers</Link></li>
               <li><Link href="/bouquets" className="hover:text-gold">Bouquets</Link></li>
@@ -143,7 +165,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
           <div>
-            <p className="text-xl font-bold">Occasions</p>
+            <p className="type-footer-heading">Occasions</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/occasions/birthday" className="hover:text-gold">Birthday</Link></li>
               <li><Link href="/occasions/anniversary" className="hover:text-gold">Anniversary</Link></li>
@@ -152,7 +174,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
           <div>
-            <p className="text-xl font-bold">Help</p>
+            <p className="type-footer-heading">Help</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/care" className="hover:text-gold">Flower care</Link></li>
               <li><Link href="/offers" className="hover:text-gold">Development offers</Link></li>
@@ -162,7 +184,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white lg:hidden" aria-label="Mobile">
+      <nav className="site-mobile-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)] lg:hidden" aria-label="Mobile">
         <Link href="/" className="grid h-14 place-items-center text-xs">Home</Link>
         <button className="press grid h-14 place-items-center text-xs" onClick={() => setDrawer(true)}>Menu</button>
         <button className="press grid h-14 place-items-center text-xs" onClick={() => setCartOpen(true)}>Bag{count ? ` (${count})` : ""}</button>
@@ -183,7 +205,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
 function Count({ n }: { n: number }) {
   if (!n) return null;
-  return <span className="absolute right-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-black px-1 text-[10px] font-bold text-white">{n}</span>;
+  return <span className="type-caption absolute right-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-black px-1 font-semibold text-white">{n}</span>;
 }
 
 function SearchField() {
@@ -225,7 +247,7 @@ function SearchField() {
         aria-controls={listId}
         aria-autocomplete="list"
         placeholder="Search lilies, birthdays, roses"
-        className="h-11 w-full rounded-full border border-[#e5e5e5] bg-white pl-10 pr-10 text-sm"
+        className="type-input h-11 w-full rounded-full border border-[#e5e5e5] bg-white pl-10 pr-10"
         onChange={(event) => {
           setQuery(event.target.value);
           setOpen(true);
@@ -267,7 +289,7 @@ function SearchField() {
 function MobileDrawer({ closing, onClose }: { closing: boolean; onClose: () => void }) {
   return (
     <>
-      <button className="absolute inset-0" aria-label="Close menu" onClick={onClose} />
+      <button type="button" className="absolute inset-0 z-0" aria-label="Close menu" onClick={onClose} />
       <div className="drawer-left relative z-10 h-full w-[min(100%,22rem)] overflow-auto bg-paper p-5" data-closed={closing ? "" : undefined} role="dialog" aria-modal="true" aria-label="Menu" inert={closing}>
         <div className="flex items-center justify-between">
           <Wordmark compact />
@@ -275,7 +297,7 @@ function MobileDrawer({ closing, onClose }: { closing: boolean; onClose: () => v
         </div>
         <ul className="mt-8 space-y-1">
           {NAV.map((item) => (
-            <li key={item.label}><Link href={item.href} className="block py-3 text-[17px]" onClick={onClose}>{item.label}</Link></li>
+            <li key={item.label}><Link href={item.href} className="type-body-lg block py-3" onClick={onClose}>{item.label}</Link></li>
           ))}
         </ul>
       </div>
@@ -288,10 +310,10 @@ function CartDrawer({ closing, onClose }: { closing: boolean; onClose: () => voi
   const quote = cartQuote(shop.state, false);
   return (
     <>
-      <button className="absolute inset-0" aria-label="Close bag" onClick={onClose} />
+      <button type="button" className="absolute inset-0 z-0" aria-label="Close bag" onClick={onClose} />
       <div className="drawer-right relative z-10 ml-auto flex h-full w-[min(100%,26rem)] flex-col bg-paper p-5" data-closed={closing ? "" : undefined} role="dialog" aria-modal="true" aria-label="Bag" inert={closing}>
         <div className="flex items-center justify-between">
-          <h2 className="text-[22px] font-bold">Your bag</h2>
+          <h2 className="type-page-title">Your bag</h2>
           <button className="press grid h-11 w-11 place-items-center" aria-label="Close bag" onClick={onClose}><X /></button>
         </div>
         {shop.state.cart.length === 0 ? (
@@ -305,8 +327,8 @@ function CartDrawer({ closing, onClose }: { closing: boolean; onClose: () => voi
                 <li key={line.productId} className="grid grid-cols-[4.5rem_1fr] gap-3">
                   <img src={product.images[0]} alt="" className="h-20 w-full object-cover" />
                   <div>
-                    <Link href={`/products/${product.slug}`} className="font-medium" onClick={onClose}>{product.name}</Link>
-                    <p className="text-sm">{inr(product.price)}</p>
+                    <Link href={`/products/${product.slug}`} className="type-product-name-wrap font-normal" onClick={onClose}>{product.name}</Link>
+                    <p className="type-price-compact">{inr(product.price)}</p>
                     <div className="mt-2 flex items-center gap-2">
                       <button className="press h-11 w-11 border border-line" aria-label={`Decrease ${product.name}`} onClick={() => shop.setQty(line.productId, line.quantity - 1)}>-</button>
                       <span>{line.quantity}</span>
@@ -354,7 +376,7 @@ function PincodeDialog({ closing, onClose }: { closing: boolean; onClose: () => 
         }}
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 id="pin-title" className="text-[22px] font-bold">Delivery location</h2>
+          <h2 id="pin-title" className="type-page-title">Delivery location</h2>
           <button type="button" aria-label="Close" onClick={onClose}><X /></button>
         </div>
         <p className="mt-2 text-sm text-sage">This checks a mock list. It does not contact a delivery service.</p>

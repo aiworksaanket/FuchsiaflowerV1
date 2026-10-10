@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-lato), "Lato", "Segoe UI", sans-serif;
   --font-sans: var(--font-lato), "Lato", "Segoe UI", sans-serif;
-  --font-serif: var(--font-bodoni), "Bodoni Moda", "Times New Roman", serif;
+  --font-display: var(--font-lato), "Lato", "Segoe UI", sans-serif;
   --color-ink: #222222;
   --color-forest: #1c2120;
   --color-forest-deep: #000000;
@@ -22,6 +21,8 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -29,9 +30,227 @@ body {
   color: #222222;
   font-family: var(--font-sans);
   font-size: 14px;
+  font-weight: 400;
   line-height: 21px;
   text-rendering: optimizeLegibility;
+}
+
+.page-frame {
   overflow-x: clip;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* —— Typography system (BloomsFlora-aligned, Lato) —— */
+.type-page-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #222222;
+}
+
+.type-section-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #000000;
+}
+
+.type-section-label {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #6d6a6a;
+}
+
+.type-subsection {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #222222;
+}
+
+.type-block-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #222222;
+}
+
+.type-product-name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #000000;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .type-product-name {
+    font-weight: 600;
+    line-height: 1.5;
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.type-product-name-wrap {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #000000;
+}
+
+.type-body-lg {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #222222;
+}
+
+.type-price,
+.price-pill {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #222222;
+}
+
+.type-price-compact {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #222222;
+}
+
+.type-meta {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #222222;
+}
+
+.type-caption {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.33;
+}
+
+.type-nav-primary {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #222222;
+}
+
+.type-nav-secondary {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #222222;
+}
+
+.type-button {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.type-input {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.type-promo {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.type-wordmark {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #000000;
+}
+
+.type-badge {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.33;
+}
+
+.type-footer-heading {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #222222;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #222222;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #222222;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+button,
+[type="submit"],
+[type="button"] {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+legend.type-fieldset-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 ::selection {
@@ -63,10 +282,6 @@ select {
   display: inline-block;
   background: #e8f4e8;
   padding: 2px 8px;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: #222222;
 }
 
 :root {
@@ -99,6 +314,7 @@ select {
 
 .overlay[data-closed] {
   opacity: 0;
+  pointer-events: none;
 }
 
 @starting-style {
@@ -155,6 +371,31 @@ select {
   .modal-panel {
     opacity: 0;
     transform: scale(0.96);
+  }
+}
+
+.shop-drop {
+  transform-origin: top left;
+  animation: shop-drop-in 200ms var(--ease-out) both;
+}
+
+/* Typography classes set color outside Tailwind's layers, so they win over
+   hover:text-white. Keep the label white whenever the row is black. */
+.shop-drop a:hover,
+.shop-drop a:focus-visible,
+.shop-drop a:active {
+  background-color: #000;
+  color: #fff;
+}
+
+@keyframes shop-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -234,6 +475,10 @@ select {
     scroll-behavior: auto;
   }
 
+  .shop-drop {
+    animation: none;
+  }
+
   .press,
   .press-center,
   .drawer-left,
@@ -267,5 +512,145 @@ select {
 
   .press-center:active {
     transform: translateX(-50%) !important;
+  }
+}
+
+/* Page changes. The header, promo, footer, and mobile bar stay put. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page-slot {
+    view-transition-name: page;
+  }
+
+  .site-promo {
+    view-transition-name: site-promo;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  .site-footer {
+    view-transition-name: site-footer;
+  }
+
+  .site-mobile-nav {
+    view-transition-name: site-mobile-nav;
+  }
+}
+
+html.is-navigating {
+  scroll-behavior: auto;
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(page) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-old(page) {
+  animation: page-out 280ms var(--ease-out) both;
+}
+
+::view-transition-new(page) {
+  animation: page-in 280ms var(--ease-out) both;
+}
+
+::view-transition-group(site-promo),
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 10;
+}
+
+::view-transition-group(site-footer),
+::view-transition-group(site-mobile-nav) {
+  animation: none;
+  z-index: 5;
+}
+
+::view-transition-old(site-promo),
+::view-transition-old(site-header),
+::view-transition-old(site-footer),
+::view-transition-old(site-mobile-nav) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(site-promo),
+::view-transition-new(site-header),
+::view-transition-new(site-footer),
+::view-transition-new(site-mobile-nav) {
+  animation: none;
+}
+
+.page-enter {
+  animation: page-in 280ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page) {
+    animation-name: page-fade-out;
+    animation-duration: 160ms;
+  }
+
+  ::view-transition-new(page),
+  .page-enter {
+    animation-name: page-fade-in;
+    animation-duration: 160ms;
+  }
+
+  .hero-banner-video {
+    display: none !important;
+  }
+
+  .hero-banner-static {
+    display: block !important;
+  }
+}
+
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select,
+  .type-input {
+    font-size: 16px;
   }
 }

@@ -1,11 +1,22 @@
-import type { Metadata } from "next";
-import { Bodoni_Moda, Lato } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Lato } from "next/font/google";
 import { SiteChrome } from "@/components/chrome";
 import { ShopProvider } from "@/components/shop-provider";
 import "./globals.css";
 
-const display = Bodoni_Moda({ subsets: ["latin"], variable: "--font-bodoni", display: "swap" });
-const sans = Lato({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-lato", display: "swap" });
+const lato = Lato({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-lato",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   title: { default: "FuchsiaFlower", template: "%s · FuchsiaFlower" },
@@ -14,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} antialiased`}>
+    <html lang="en" className={`${lato.variable} antialiased`}>
       <body>
         <ShopProvider>
           <SiteChrome>{children}</SiteChrome>

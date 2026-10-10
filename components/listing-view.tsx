@@ -61,8 +61,8 @@ export function ListingView({
         <section>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <h1 className="text-[22px] font-bold leading-snug text-black">{title}</h1>
-              <p className="mt-2 text-sm leading-relaxed">{description}</p>
+              <h1 className="type-page-title">{title}</h1>
+              <p className="type-meta mt-2 text-sage">{description}</p>
             </div>
             <p className="text-sm text-sage">{result.total} flowers</p>
           </div>
@@ -113,7 +113,7 @@ export function ListingView({
       <Presence open={sheet} className="lg:hidden">
         {(closing) => (
           <>
-          <button className="absolute inset-0" aria-label="Close filters" onClick={() => setSheet(false)} />
+          <button type="button" className="absolute inset-0 z-0" aria-label="Close filters" onClick={() => setSheet(false)} />
           <div className="drawer-sheet absolute inset-x-0 bottom-0 z-10 max-h-[85vh] overflow-auto bg-paper p-5" data-closed={closing ? "" : undefined} role="dialog" aria-modal="true" aria-label="Filter and sort" inert={closing}>
             <Filters filters={filters} onToggle={toggle} onUpdate={update} />
             <button className="press mt-6 h-11 w-full bg-forest text-paper" onClick={() => setSheet(false)}>Show {result.total} flowers</button>
@@ -137,7 +137,7 @@ function Filters({
   return (
     <div className="space-y-6">
       <fieldset>
-        <legend className="text-base font-bold">Price</legend>
+        <legend className="type-block-title">Price</legend>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <label className="text-sm">Min
             <input inputMode="numeric" defaultValue={filters.min ?? ""} className="mt-1 h-11 w-full border border-line px-2" onBlur={(event) => onUpdate((next) => event.target.value ? next.set("min", event.target.value) : next.delete("min"))} />
@@ -148,7 +148,7 @@ function Filters({
         </div>
       </fieldset>
       <fieldset>
-        <legend className="text-base font-bold">Flower type</legend>
+        <legend className="type-block-title">Flower type</legend>
         <div className="mt-3 space-y-2">
           {FLOWER_TYPES.map((type) => (
             <label key={type.id} className="flex items-center gap-2 text-sm">
@@ -159,7 +159,7 @@ function Filters({
         </div>
       </fieldset>
       <fieldset>
-        <legend className="text-base font-bold">Occasion</legend>
+        <legend className="type-block-title">Occasion</legend>
         <div className="mt-3 space-y-2">
           {OCCASIONS.map((occasion) => (
             <label key={occasion.slug} className="flex items-center gap-2 text-sm">

@@ -13,7 +13,7 @@ export function AccountHome() {
   if (!shop.user) return <Gate />;
   return (
     <AccountFrame>
-      <h1 className="text-[22px] font-bold text-black">Hello, {shop.user.name}</h1>
+      <h1 className="type-page-title">Hello, {shop.user.name}</h1>
       <p className="mt-3 max-w-xl text-sm text-sage">This account lives in local storage. It is not production authentication.</p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
         {[
@@ -23,7 +23,7 @@ export function AccountHome() {
           ["/account/reviews", "Reviews"],
           ["/wishlist", "Wishlist"],
         ].map(([href, label]) => (
-          <li key={href}><Link href={href} className="block border border-line px-4 py-5 text-base font-bold">{label}</Link></li>
+          <li key={href}><Link href={href} className="block border border-line px-4 py-5 type-block-title">{label}</Link></li>
         ))}
       </ul>
     </AccountFrame>
@@ -38,7 +38,7 @@ export function SignInForm() {
   const [error, setError] = useState("");
   return (
     <main className="mx-auto max-w-md px-4 py-16">
-      <h1 className="text-[22px] font-bold text-black">Sign in</h1>
+      <h1 className="type-page-title">Sign in</h1>
       <p className="mt-3 text-sm text-sage">Prototype only. Try {DEMO_EMAIL} / {DEMO_PASSWORD}. The password is stored in this browser in plain text.</p>
       <form className="mt-6 space-y-3" onSubmit={(event) => { event.preventDefault(); const message = shop.signIn(email, password); setError(message ?? ""); if (!message) router.push("/account"); }}>
         <label className="block text-sm">Email<input className="mt-1 h-11 w-full border border-line px-3" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
@@ -68,7 +68,7 @@ export function RegisterForm() {
   }
   return (
     <main className="mx-auto max-w-md px-4 py-16">
-      <h1 className="text-[22px] font-bold text-black">Register</h1>
+      <h1 className="type-page-title">Register</h1>
       <p className="mt-3 text-sm text-sage">Creates a local account in this browser. It is not a secure registration system.</p>
       <form className="mt-6 space-y-3" onSubmit={submit}>
         {(["name", "email", "phone", "password"] as const).map((key) => (
@@ -91,7 +91,7 @@ export function ProfileForm() {
   if (!user) return <Gate />;
   return (
     <AccountFrame>
-      <h1 className="text-[22px] font-bold">Profile</h1>
+      <h1 className="type-page-title">Profile</h1>
       <form className="mt-6 max-w-md space-y-3" onSubmit={(event) => { event.preventDefault(); shop.updateProfile({ name, phone }); }}>
         <label className="block text-sm">Name<input className="mt-1 h-11 w-full border border-line px-3" value={name} onChange={(event) => setName(event.target.value)} /></label>
         <label className="block text-sm">Phone<input className="mt-1 h-11 w-full border border-line px-3" value={phone} onChange={(event) => setPhone(event.target.value)} /></label>
@@ -111,7 +111,7 @@ export function AddressBook() {
   const mine = shop.state.addresses.filter((address) => address.userId === shop.user?.id);
   return (
     <AccountFrame>
-      <h1 className="text-[22px] font-bold">Addresses</h1>
+      <h1 className="type-page-title">Addresses</h1>
       <ul className="mt-6 space-y-3">
         {mine.length === 0 ? <li>No saved addresses.</li> : mine.map((address) => (
           <li key={address.id} className="flex items-start justify-between gap-4 border border-line p-4">
@@ -136,12 +136,12 @@ export function OrderHistory() {
   const orders = shop.state.orders.filter((order) => order.userId === shop.user?.id || order.email.toLowerCase() === shop.user?.email.toLowerCase());
   return (
     <AccountFrame>
-      <h1 className="text-[22px] font-bold">Orders</h1>
+      <h1 className="type-page-title">Orders</h1>
       {orders.length === 0 ? <p className="mt-4">No orders yet.</p> : (
         <ul className="mt-6 divide-y divide-line">
           {orders.map((order) => (
             <li key={order.id} className="flex items-center justify-between py-4">
-              <span><Link href={`/account/orders/${order.id}`} className="text-base font-bold">{order.id}</Link><span className="mt-1 block text-sm text-sage">{order.paymentStatus} · {order.fulfilmentStatus}</span></span>
+              <span><Link href={`/account/orders/${order.id}`} className="type-block-title">{order.id}</Link><span className="mt-1 block text-sm text-sage">{order.paymentStatus} · {order.fulfilmentStatus}</span></span>
               <span>{inr(order.total)}</span>
             </li>
           ))}
@@ -157,7 +157,7 @@ export function ReviewList() {
   const reviews = shop.state.reviews.filter((review) => review.userId === shop.user?.id);
   return (
     <AccountFrame>
-      <h1 className="text-[22px] font-bold">Your reviews</h1>
+      <h1 className="type-page-title">Your reviews</h1>
       {reviews.length === 0 ? <p className="mt-4">No reviews yet. They can be written from a delivered order.</p> : (
         <ul className="mt-6 space-y-4">
           {reviews.map((review) => {
@@ -175,7 +175,7 @@ export function WishlistPage() {
   const items = shop.state.wishlist.map((id) => getProductById(id)).filter((item): item is NonNullable<typeof item> => Boolean(item));
   return (
     <main className="mx-auto max-w-[1440px] px-4 py-10 lg:px-8">
-      <h1 className="text-[22px] font-bold text-black">Wishlist</h1>
+      <h1 className="type-page-title">Wishlist</h1>
       {items.length === 0 ? <p className="mt-4">Nothing saved yet. Hearts on the flowers will keep them here, in this browser.</p> : (
         <ul className="mt-8 divide-y divide-line">
           {items.map((product) => (
@@ -194,7 +194,7 @@ export function WishlistPage() {
 }
 
 function Gate() {
-  return <main className="mx-auto max-w-lg px-4 py-16"><h1 className="text-[22px] font-bold">Sign in to see this page</h1><Link href="/account/sign-in" className="mt-4 inline-block underline">Sign in</Link></main>;
+  return <main className="mx-auto max-w-lg px-4 py-16"><h1 className="type-page-title">Sign in to see this page</h1><Link href="/account/sign-in" className="mt-4 inline-block underline">Sign in</Link></main>;
 }
 
 function AccountFrame({ children }: { children: React.ReactNode }) {

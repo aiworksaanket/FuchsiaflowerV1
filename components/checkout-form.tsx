@@ -79,31 +79,31 @@ export function CheckoutForm() {
   }
 
   if (!lines.length && !orderId) {
-    return <main className="mx-auto max-w-3xl px-4 py-16"><h1 className="text-[22px] font-bold">Checkout</h1><p className="mt-4">Your bag is empty.</p><Link href="/flowers" className="mt-6 inline-block underline">Continue shopping</Link></main>;
+    return <main className="mx-auto max-w-3xl px-4 py-16"><h1 className="type-page-title">Checkout</h1><p className="mt-4">Your bag is empty.</p><Link href="/flowers" className="mt-6 inline-block underline">Continue shopping</Link></main>;
   }
 
   return (
     <main className="mx-auto grid max-w-[1440px] gap-10 px-4 py-10 lg:grid-cols-[1.2fr_0.8fr] lg:px-8">
       <form onSubmit={validate} noValidate>
-        <h1 className="text-[22px] font-bold text-black">Checkout</h1>
+        <h1 className="type-page-title">Checkout</h1>
         <p className="mt-3 max-w-xl text-sm text-sage">Guest checkout is open. Signing in only fills this browser’s prototype account. Payment buttons below simulate a result. They do not charge a card.</p>
         {user ? <p className="mt-3 text-sm">Signed in as {user.name}. <button type="button" className="underline" onClick={shop.signOut}>Sign out</button></p> : <p className="mt-3 text-sm"><Link href="/account/sign-in" className="underline">Sign in</Link> to use a saved address.</p>}
         {Object.keys(errors).length ? (
           <div id="checkout-errors" tabIndex={-1} role="alert" className="mt-6 border border-rose bg-blush p-4">
-            <h2 className="text-base font-bold">There is a problem</h2>
+            <h2 className="type-block-title">There is a problem</h2>
             <ul className="mt-2 list-disc pl-5 text-sm">
               {Object.entries(errors).map(([key, message]) => <li key={key}><a href={`#${key}`}>{message}</a></li>)}
             </ul>
           </div>
         ) : null}
         <fieldset className="mt-8 grid gap-4 sm:grid-cols-2">
-          <legend className="text-lg font-bold">Sender</legend>
+          <legend className="type-subsection">Sender</legend>
           <Field id="customerName" label="Name" value={form.customerName} error={errors.customerName} onChange={(value) => set("customerName", value)} />
           <Field id="email" label="Email" type="email" value={form.email} error={errors.email} onChange={(value) => set("email", value)} />
           <Field id="phone" label="Phone" inputMode="numeric" value={form.phone} error={errors.phone} onChange={(value) => set("phone", value)} />
         </fieldset>
         <fieldset className="mt-8 grid gap-4 sm:grid-cols-2">
-          <legend className="text-lg font-bold">Recipient</legend>
+          <legend className="type-subsection">Recipient</legend>
           <Field id="recipientName" label="Name" value={form.recipientName} error={errors.recipientName} onChange={(value) => set("recipientName", value)} />
           <Field id="recipientPhone" label="Phone" inputMode="numeric" value={form.recipientPhone} error={errors.recipientPhone} onChange={(value) => set("recipientPhone", value)} />
           <Field id="line1" label="Address" value={form.line1} error={errors.line1} onChange={(value) => set("line1", value)} />
@@ -133,7 +133,7 @@ export function CheckoutForm() {
         {!orderId ? <button className="press mt-6 h-12 bg-forest px-6 text-paper" type="submit">Continue to simulated payment</button> : null}
         {orderId ? (
           <div className="mt-8 border border-forest p-5">
-            <h2 className="text-lg font-bold">Simulated payment</h2>
+            <h2 className="type-subsection">Simulated payment</h2>
             <p className="mt-2 text-sm">Order {orderId} is waiting. Choose an outcome. Neither button talks to a bank.</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <button type="button" className="press h-12 bg-forest px-5 text-paper" onClick={() => { shop.pay(orderId, "success"); router.push(`/account/orders/${orderId}`); }}>Simulate successful payment</button>
@@ -143,7 +143,7 @@ export function CheckoutForm() {
         ) : null}
       </form>
       <aside className="h-fit border border-line bg-ivory p-5">
-        <h2 className="text-lg font-bold">Order summary</h2>
+        <h2 className="type-subsection">Order summary</h2>
         <ul className="mt-4 space-y-3 text-sm">
           {lines.map((line) => {
             const product = getProductById(line.productId);

@@ -15,7 +15,7 @@ export function CartPage() {
   if (!shop.state.cart.length) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-16">
-        <h1 className="text-[22px] font-bold text-black">Your bag is empty</h1>
+        <h1 className="type-page-title">Your bag is empty</h1>
         <p className="mt-4">The flowers are still in the shop.</p>
         <Link href="/flowers" className="mt-6 inline-flex h-12 items-center bg-forest px-6 text-paper">Continue shopping</Link>
       </main>
@@ -24,7 +24,7 @@ export function CartPage() {
   return (
     <main className="mx-auto grid max-w-[1440px] gap-10 px-4 py-10 lg:grid-cols-[1.3fr_0.7fr] lg:px-8">
       <section>
-        <h1 className="text-[22px] font-bold text-black">Bag</h1>
+        <h1 className="type-page-title">Bag</h1>
         <ul className="mt-8 divide-y divide-line">
           {shop.state.cart.map((line) => {
             const product = getProductById(line.productId);
@@ -33,7 +33,7 @@ export function CartPage() {
               <li key={line.productId} className="grid grid-cols-[6rem_1fr] gap-4 py-5">
                 <img src={product.images[0]} alt="" className="aspect-[4/5] w-full object-cover" />
                 <div>
-                  <Link href={`/products/${product.slug}`} className="text-lg font-bold">{product.name}</Link>
+                  <Link href={`/products/${product.slug}`} className="type-subsection">{product.name}</Link>
                   <p className="mt-1">{inr(product.price)}</p>
                   <div className="mt-3 flex items-center gap-2">
                     <button className="press h-11 w-11 border border-line" aria-label={`Decrease ${product.name}`} onClick={() => shop.setQty(line.productId, line.quantity - 1)}>-</button>
@@ -48,7 +48,7 @@ export function CartPage() {
         </ul>
       </section>
       <aside className="h-fit border border-line bg-ivory p-5">
-        <h2 className="text-lg font-bold">Summary</h2>
+        <h2 className="type-subsection">Summary</h2>
         <label className="mt-4 block text-sm" htmlFor="bag-coupon">Coupon</label>
         <div className="mt-1 flex gap-2">
           <input id="bag-coupon" value={code} onChange={(event) => setCode(event.target.value)} className="h-11 flex-1 border border-line px-3" />

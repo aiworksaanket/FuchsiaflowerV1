@@ -35,13 +35,22 @@ export function Presence({
   }, [open, mounted]);
 
   useEffect(() => {
-    if (!mounted || variant !== "overlay") return;
+    if (!mounted || closing || variant !== "overlay") return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
     };
-  }, [mounted, variant]);
+  }, [mounted, closing, variant]);
+
+  useEffect(() => {
+    if (!closing || open) return;
+    const timer = window.setTimeout(() => {
+      setMounted(false);
+      setClosing(false);
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [closing, open]);
 
   if (!mounted) return null;
 
@@ -66,7 +75,7 @@ export function Presence({
       className={`overlay fixed inset-0 z-50 ${className}`}
       data-closed={closing ? "" : undefined}
       onTransitionEnd={(event) => {
-        if (event.propertyName !== "transform" || open) return;
+        if (event.target !== event.currentTarget || event.propertyName !== "opacity" || open) return;
         setMounted(false);
         setClosing(false);
       }}

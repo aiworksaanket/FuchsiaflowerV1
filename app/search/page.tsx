@@ -12,7 +12,7 @@ function Results() {
   const items = query ? searchProducts(query) : [];
   return (
     <main className="mx-auto max-w-[1440px] px-4 py-10 lg:px-8">
-      <h1 className="text-[22px] font-bold text-black">{query ? `Results for “${query}”` : "Search"}</h1>
+      <h1 className="type-page-title">{query ? `Results for “${query}”` : "Search"}</h1>
       <p className="mt-3 text-sm text-sage">{query ? `${items.length} matches` : "Type a flower or an occasion in the header."}</p>
       {query && items.length === 0 ? (
         <p className="mt-10 max-w-md text-lg">No flowers match that. Try lilies, roses, or birthday.</p>

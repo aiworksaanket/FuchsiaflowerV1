@@ -54,14 +54,14 @@ export function ProductView({ product }: { product: Product }) {
           </div>
         </div>
         <div>
-          <h1 className="text-[22px] font-bold leading-snug text-black">{product.name}</h1>
-          <p className="mt-3 text-sm text-sage">{reviews.length ? `${(reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1)} from ${reviews.length} public reviews` : "No public reviews yet"}</p>
-          <p className="mt-4 flex items-baseline gap-3 text-xl">
+          <h1 className="type-product-name-wrap">{product.name}</h1>
+          <p className="type-meta mt-3 text-sage">{reviews.length ? `${(reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1)} from ${reviews.length} public reviews` : "No public reviews yet"}</p>
+          <p className="mt-4 flex flex-wrap items-baseline gap-3">
             <span className="price-pill">{inr(product.price)}</span>
-            {product.compareAtPrice ? <span className="text-base text-sage line-through">{inr(product.compareAtPrice)}</span> : null}
-            {discount ? <span className="text-base text-rose">{discount}% off</span> : null}
+            {product.compareAtPrice ? <span className="type-meta text-sage line-through">{inr(product.compareAtPrice)}</span> : null}
+            {discount ? <span className="type-price-compact text-rose">{discount}% off</span> : null}
           </p>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed">{product.description}</p>
+          <p className="type-body-lg mt-4 max-w-xl">{product.description}</p>
           <p className="mt-4 text-sm">Flower type: {product.flowerTypes.join(", ")}</p>
           <p className="mt-1 text-sm">Occasions: {product.occasions.map((slug) => OCCASIONS.find((item) => item.slug === slug)?.label).join(", ")}</p>
           <p className="mt-4 text-sm">Contents</p>
@@ -90,7 +90,7 @@ export function ProductView({ product }: { product: Product }) {
               if (result.ok) shop.setPincode(pincode);
             }}
           >
-            <h2 className="text-base font-bold">Delivery check</h2>
+            <h2 className="type-block-title">Delivery check</h2>
             <p className="mt-1 text-sm text-sage">Mock coverage only. Cutoff for today is 2:00 PM.</p>
             <label className="mt-3 block text-sm" htmlFor="ship-pin">Pincode</label>
             <input id="ship-pin" inputMode="numeric" value={pincode} onChange={(event) => setPincode(event.target.value)} className="mt-1 h-11 w-full border border-line px-3" />
@@ -113,20 +113,20 @@ export function ProductView({ product }: { product: Product }) {
       </div>
       <section className="mt-16 grid gap-10 lg:grid-cols-3">
         <article>
-          <h2 className="text-lg font-bold">Details</h2>
+          <h2 className="type-subsection">Details</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{product.details.map((item) => <li key={item}>{item}</li>)}</ul>
         </article>
         <article>
-          <h2 className="text-lg font-bold">Care</h2>
+          <h2 className="type-subsection">Care</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{product.care.map((item) => <li key={item}>{item}</li>)}</ul>
         </article>
         <article>
-          <h2 className="text-lg font-bold">Delivery</h2>
+          <h2 className="type-subsection">Delivery</h2>
           <p className="mt-3 text-sm leading-relaxed">Standard prototype fee is ₹79, with ₹49 added for a same-day date. At ₹2,499 before any coupon, the standard fee is waived. This is a development rule, not a live tariff.</p>
         </article>
       </section>
       <section className="mt-16 max-w-3xl">
-        <h2 className="text-[22px] font-bold">Reviews</h2>
+        <h2 className="type-page-title">Reviews</h2>
         {reviews.length === 0 ? <p className="mt-4 text-sage">No approved reviews yet.</p> : (
           <ul className="mt-6 space-y-6">
             {reviews.map((review) => (
@@ -148,7 +148,7 @@ export function ProductView({ product }: { product: Product }) {
               if (!error) setText("");
             }}
           >
-            <h3 className="text-base font-bold">Write a review</h3>
+            <h3 className="type-block-title">Write a review</h3>
             <label className="mt-3 block text-sm" htmlFor="review-order">Delivered order</label>
             <select id="review-order" required value={orderId} onChange={(event) => setOrderId(event.target.value)} className="mt-1 h-11 w-full border border-line bg-paper px-3">
               <option value="">Choose</option>
@@ -174,7 +174,7 @@ export function ProductView({ product }: { product: Product }) {
         )}
       </section>
       <section className="mt-16">
-        <h2 className="text-[22px] font-bold">Related flowers</h2>
+        <h2 className="type-page-title">Related flowers</h2>
         <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {related.map((item) => <ProductCard key={item.id} product={item} />)}
         </div>

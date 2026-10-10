@@ -30,14 +30,14 @@ export function OrderView({ id }: { id: string }) {
   const shop = useShop();
   const order = shop.state.orders.find((item) => item.id === id);
   if (!order) {
-    return <main className="mx-auto max-w-3xl px-4 py-16"><h1 className="text-[22px] font-bold">Order not in this browser</h1><Link href="/account/orders" className="mt-4 inline-block underline">Order history</Link></main>;
+    return <main className="mx-auto max-w-3xl px-4 py-16"><h1 className="type-page-title">Order not in this browser</h1><Link href="/account/orders" className="mt-4 inline-block underline">Order history</Link></main>;
   }
   const slot = SLOTS.find((item) => item.id === order.deliverySlot)?.label ?? order.deliverySlot;
   const index = STEPS.indexOf(order.fulfilmentStatus);
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
       <p className="text-sm text-sage"><Link href="/account/orders">Orders</Link> / {order.id}</p>
-      <h1 className="mt-3 text-[22px] font-bold text-black">{order.id}</h1>
+      <h1 className="mt-3 type-page-title">{order.id}</h1>
       <p className="mt-3 text-sm">This order is a local simulation. No payment provider was contacted.</p>
       {order.sameDay && order.paymentStatus === "received" && order.deliveryConfirmation === "awaiting" ? (
         <p className="mt-6 border border-forest bg-ivory p-4 text-lg">Payment received. Awaiting delivery confirmation from the store.</p>
@@ -67,7 +67,7 @@ export function OrderView({ id }: { id: string }) {
         <div><dt className="text-sage">Delivery</dt><dd>{formatDay(order.deliveryDate)} · {slot} · {order.area} {order.pincode}</dd></div>
       </dl>
       <p className="mt-4 text-sm">{order.line1}, {order.city}</p>
-      {order.giftMessage ? <p className="mt-4 border border-line p-4 text-base font-bold">“{order.giftMessage}”</p> : null}
+      {order.giftMessage ? <p className="mt-4 border border-line p-4 type-block-title">“{order.giftMessage}”</p> : null}
       <ul className="mt-6 divide-y divide-line">
         {order.lines.map((line) => (
           <li key={line.productId} className="flex items-center justify-between gap-3 py-3">
